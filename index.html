@@ -1061,6 +1061,90 @@
             pointer-events: none;
         }
 
+        /* Back to Start Button */
+        .back-to-start {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(107, 70, 193, 0.3);
+            display: none;
+        }
+
+        .back-to-start.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: slideInFromLeft 0.5s ease;
+        }
+
+        .back-to-start:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(107, 70, 193, 0.5);
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+        }
+
+        @keyframes slideInFromLeft {
+            from { 
+                opacity: 0; 
+                transform: translateX(-100px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateX(0); 
+            }
+        }
+
+        .back-to-start::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--gold), var(--primary), var(--gold));
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .back-to-start:hover::before {
+            opacity: 1;
+        }
+
+        /* Tooltip for back button */
+        .back-to-start::after {
+            content: 'Back to Start';
+            position: absolute;
+            left: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            font-weight: normal;
+        }
+
+        .back-to-start:hover::after {
+            opacity: 1;
+        }
+
         @media (max-width: 768px) {
             .game-container {
                 padding: 1rem;
@@ -1362,6 +1446,20 @@
                 padding: 0.6rem 0.8rem;
             }
 
+            /* Back to start button mobile */
+            .back-to-start {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                top: 15px;
+                left: 15px;
+            }
+
+            .back-to-start::after {
+                left: 60px;
+                font-size: 0.75rem;
+            }
+
             /* Start screen mobile */
             .start-logo {
                 font-size: 4rem;
@@ -1441,6 +1539,11 @@
 </head>
 <body>
     <div class="particles" id="particles"></div>
+    
+    <!-- Back to Start Button (Hidden on start screen) -->
+    <button class="back-to-start" id="backToStartBtn" onclick="returnToStart()">
+        🏠
+    </button>
     
     <!-- Start Screen -->
     <div class="start-screen" id="startScreen">
@@ -2651,6 +2754,7 @@
             const startScreen = document.getElementById('startScreen');
             const loadingScreen = document.getElementById('loadingScreen');
             const mainGame = document.getElementById('mainGame');
+            const backBtn = document.getElementById('backToStartBtn');
             
             // Hide start screen
             startScreen.classList.add('hide');
@@ -2665,6 +2769,12 @@
             setTimeout(() => {
                 loadingScreen.classList.remove('show');
                 mainGame.style.display = 'block';
+                
+                // Show back to start button
+                setTimeout(() => {
+                    backBtn.classList.add('show');
+                }, 300);
+                
                 setGameMode(mode);
                 
                 // Remove start screen from DOM after transition
@@ -2714,6 +2824,10 @@
         function returnToStart() {
             const startScreen = document.getElementById('startScreen');
             const mainGame = document.getElementById('mainGame');
+            const backBtn = document.getElementById('backToStartBtn');
+            
+            // Hide back button
+            backBtn.classList.remove('show');
             
             mainGame.classList.add('hide');
             
