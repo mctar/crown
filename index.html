@@ -809,6 +809,258 @@
             opacity: 0.6;
         }
 
+        /* Start Screen Styles */
+        .start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--bg) 0%, #1E3A8A 50%, #6B46C1 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: all 0.8s ease;
+        }
+
+        .start-screen.hide {
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+        }
+
+        .start-logo {
+            font-size: 8rem;
+            margin-bottom: 2rem;
+            animation: logoFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(252, 211, 77, 0.8));
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            50% { 
+                transform: translateY(-20px) rotate(5deg) scale(1.05);
+            }
+        }
+
+        .start-title {
+            font-size: 4.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--gold), #FFF, var(--gold), #FFF, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: titleShimmer 4s ease-in-out infinite;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        @keyframes titleShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .start-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            line-height: 1.6;
+        }
+
+        .mode-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            width: 100%;
+            padding: 0 2rem;
+        }
+
+        .mode-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(107, 70, 193, 0.3);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            transform: perspective(1000px) rotateY(0deg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mode-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .mode-card:hover::before {
+            left: 100%;
+        }
+
+        .mode-card:hover {
+            transform: perspective(1000px) rotateY(-10deg) translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: 0 30px 60px rgba(107, 70, 193, 0.4);
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        .mode-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: iconBob 2s ease-in-out infinite;
+        }
+
+        @keyframes iconBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .mode-card:nth-child(1) .mode-icon { animation-delay: 0s; }
+        .mode-card:nth-child(2) .mode-icon { animation-delay: 0.5s; }
+        .mode-card:nth-child(3) .mode-icon { animation-delay: 1s; }
+
+        .mode-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .mode-description {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .mode-features {
+            list-style: none;
+            text-align: left;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .mode-features li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .mode-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .difficulty-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .difficulty-easy {
+            background: var(--success);
+            color: white;
+        }
+
+        .difficulty-medium {
+            background: var(--warning);
+            color: var(--text);
+        }
+
+        .difficulty-hard {
+            background: var(--danger);
+            color: white;
+        }
+
+        .start-footer {
+            margin-top: 3rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--bg) 0%, #1E3A8A 100%);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+        }
+
+        .loading-screen.show {
+            display: flex;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .loading-spinner {
+            width: 100px;
+            height: 100px;
+            border: 6px solid rgba(107, 70, 193, 0.3);
+            border-top: 6px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 1rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .loading-subtext {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+        }
+
+        .main-game {
+            opacity: 1;
+            transition: all 0.8s ease;
+        }
+
+        .main-game.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
         @media (max-width: 768px) {
             .game-container {
                 padding: 1rem;
@@ -1109,32 +1361,164 @@
                 font-size: 0.8rem;
                 padding: 0.6rem 0.8rem;
             }
+
+            /* Start screen mobile */
+            .start-logo {
+                font-size: 4rem;
+            }
+
+            .start-title {
+                font-size: 2rem;
+            }
+
+            .start-subtitle {
+                font-size: 1rem;
+                padding: 0 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .mode-selection {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 0 1rem;
+            }
+
+            .mode-card {
+                padding: 1.5rem;
+            }
+
+            .mode-icon {
+                font-size: 3rem;
+            }
+
+            .mode-title {
+                font-size: 1.4rem;
+            }
+
+            .mode-description {
+                font-size: 0.9rem;
+            }
+
+            .mode-features {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .start-logo {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+
+            .start-title {
+                font-size: 1.75rem;
+            }
+
+            .start-subtitle {
+                font-size: 0.9rem;
+                margin-bottom: 2rem;
+            }
+
+            .mode-card {
+                padding: 1.25rem;
+            }
+
+            .mode-icon {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .mode-title {
+                font-size: 1.2rem;
+            }
+
+            .mode-description {
+                font-size: 0.85rem;
+                margin-bottom: 1.5rem;
+            }
         }
     </style>
 </head>
 <body>
     <div class="particles" id="particles"></div>
     
+    <!-- Start Screen -->
+    <div class="start-screen" id="startScreen">
+        <div class="start-logo">👑</div>
+        <h1 class="start-title">CROWN</h1>
+        <p class="start-subtitle">
+            Test your AI system's sovereignty across five critical dimensions. 
+            Navigate geopolitical tensions, technical challenges, and crisis scenarios 
+            to determine your true level of digital independence.
+        </p>
+        
+        <div class="mode-selection">
+            <div class="mode-card" onclick="startGame('quick')">
+                <div class="difficulty-badge difficulty-easy">Beginner</div>
+                <div class="mode-icon">⚡</div>
+                <div class="mode-title">Quick Assessment</div>
+                <div class="mode-description">
+                    Fast sovereignty evaluation with simple binary choices.
+                </div>
+                <ul class="mode-features">
+                    <li>5 minutes to complete</li>
+                    <li>Simple yes/no questions</li>
+                    <li>Instant results</li>
+                    <li>Perfect for beginners</li>
+                </ul>
+            </div>
+            
+            <div class="mode-card" onclick="startGame('scenario')">
+                <div class="difficulty-badge difficulty-medium">Intermediate</div>
+                <div class="mode-icon">🎭</div>
+                <div class="mode-title">Scenario Mode</div>
+                <div class="mode-description">
+                    Navigate through three escalating rounds with realistic scenarios.
+                </div>
+                <ul class="mode-features">
+                    <li>3 rounds of increasing difficulty</li>
+                    <li>Detailed sub-questions</li>
+                    <li>Weighted scoring system</li>
+                    <li>Rich story contexts</li>
+                </ul>
+            </div>
+            
+            <div class="mode-card" onclick="startGame('simulation')">
+                <div class="difficulty-badge difficulty-hard">Expert</div>
+                <div class="mode-icon">🔬</div>
+                <div class="mode-title">Threat Simulation</div>
+                <div class="mode-description">
+                    Ultimate test under maximum pressure and crisis conditions.
+                </div>
+                <ul class="mode-features">
+                    <li>Crisis scenario simulation</li>
+                    <li>Advanced threat modeling</li>
+                    <li>Real-world stress testing</li>
+                    <li>Expert-level analysis</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="start-footer">
+            <p>🌟 Choose your challenge level and begin your sovereignty assessment</p>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text" id="loadingText">Preparing Assessment...</div>
+        <div class="loading-subtext" id="loadingSubtext">Initializing sovereignty framework</div>
+    </div>
+    
+    <!-- Main Game -->
+    <div class="main-game" id="mainGame" style="display: none;">
     <div class="game-container">
         <header class="header">
             <h1 class="crown-title">👑 CROWN Sovereignty Game</h1>
             <p class="subtitle">Advanced AI Sovereignty Assessment & Simulation Platform</p>
         </header>
 
-        <div class="game-mode-selector">
-            <h3 style="text-align: center; margin-bottom: 1rem;">🎯 Choose Your Assessment Mode</h3>
-            <div class="mode-buttons">
-                <button class="mode-btn active" onclick="setGameMode('quick')" data-mode="quick">
-                    ⚡ Quick Assessment
-                </button>
-                <button class="mode-btn" onclick="setGameMode('scenario')" data-mode="scenario">
-                    🎭 Scenario Mode
-                </button>
-                <button class="mode-btn" onclick="setGameMode('simulation')" data-mode="simulation">
-                    🔬 Threat Simulation
-                </button>
-            </div>
-        </div>
 
         <div class="scenario-panel" id="scenarioPanel">
             <div class="round-indicator">
@@ -1200,10 +1584,14 @@
                 <!-- Game statistics will be populated -->
             </div>
 
-            <button class="challenge-btn sovereign-btn" onclick="resetGame()" style="margin-top: 2rem;">
+            <button class="challenge-btn sovereign-btn" onclick="returnToStart()" style="margin-top: 2rem;">
                 🔄 New Assessment
             </button>
+            <button class="challenge-btn partial-btn" onclick="resetGame()" style="margin-top: 1rem;">
+                🔁 Same Mode
+            </button>
         </div>
+    </div>
     </div>
 
     <script>
@@ -2258,6 +2646,88 @@
             return Date.now() + '-' + Math.random().toString(36).substr(2, 9);
         }
 
+        // Screen Management
+        function startGame(mode) {
+            const startScreen = document.getElementById('startScreen');
+            const loadingScreen = document.getElementById('loadingScreen');
+            const mainGame = document.getElementById('mainGame');
+            
+            // Hide start screen
+            startScreen.classList.add('hide');
+            
+            // Show loading screen with dynamic text
+            setTimeout(() => {
+                loadingScreen.classList.add('show');
+                animateLoadingText(mode);
+            }, 400);
+            
+            // Initialize game after loading
+            setTimeout(() => {
+                loadingScreen.classList.remove('show');
+                mainGame.style.display = 'block';
+                setGameMode(mode);
+                
+                // Remove start screen from DOM after transition
+                setTimeout(() => {
+                    startScreen.style.display = 'none';
+                }, 800);
+            }, 2500);
+        }
+
+        function animateLoadingText(mode) {
+            const loadingText = document.getElementById('loadingText');
+            const loadingSubtext = document.getElementById('loadingSubtext');
+            
+            const loadingSequence = {
+                quick: [
+                    { main: 'Preparing Assessment...', sub: 'Loading sovereignty framework' },
+                    { main: 'Setting Up Questions...', sub: 'Configuring quick assessment mode' },
+                    { main: 'Ready to Begin!', sub: 'Launching your sovereignty test' }
+                ],
+                scenario: [
+                    { main: 'Initializing Scenarios...', sub: 'Loading geopolitical simulation data' },
+                    { main: 'Preparing Challenges...', sub: 'Calibrating threat assessment systems' },
+                    { main: 'Ready for Action!', sub: 'Entering scenario-based assessment' }
+                ],
+                simulation: [
+                    { main: 'Activating Crisis Mode...', sub: 'Initializing maximum threat protocols' },
+                    { main: 'Loading Threat Matrix...', sub: 'Preparing advanced simulation systems' },
+                    { main: 'Crisis Ready!', sub: 'Entering high-stakes assessment mode' }
+                ]
+            };
+
+            const sequence = loadingSequence[mode];
+            let step = 0;
+
+            const updateText = () => {
+                if (step < sequence.length) {
+                    loadingText.textContent = sequence[step].main;
+                    loadingSubtext.textContent = sequence[step].sub;
+                    step++;
+                    setTimeout(updateText, 800);
+                }
+            };
+
+            updateText();
+        }
+
+        function returnToStart() {
+            const startScreen = document.getElementById('startScreen');
+            const mainGame = document.getElementById('mainGame');
+            
+            mainGame.classList.add('hide');
+            
+            setTimeout(() => {
+                mainGame.style.display = 'none';
+                mainGame.classList.remove('hide');
+                startScreen.style.display = 'flex';
+                startScreen.classList.remove('hide');
+                
+                // Reset game state
+                resetGame();
+            }, 400);
+        }
+
         // Enhanced game functions with tracking
         function setGameModeWithTracking(mode) {
             usageTracker.trackGameStart(mode);
@@ -2268,8 +2738,8 @@
         document.addEventListener('DOMContentLoaded', () => {
             createBackgroundParticles();
             usageTracker.init();
-            setGameMode('quick'); // Initialize with quick mode
-            loadAchievements();
+            
+            // Don't auto-load game mode - let user choose from start screen
             gameState.startTime = Date.now();
             
             // Add analytics command for debugging
@@ -2278,6 +2748,9 @@
                 console.log('📊 Full Analytics:', usageTracker.getAnalytics());
                 return usageTracker.getAnalytics();
             };
+            
+            // Add return to start function to global scope
+            window.returnToStart = returnToStart;
         });
     </script>
 </body>
