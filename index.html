@@ -590,6 +590,40 @@
             border: 2px solid var(--border);
         }
 
+        .stats-panel {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--gold);
+        }
+
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: rgba(252, 211, 77, 0.1);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--gold);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
         .achievement-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -776,20 +810,304 @@
         }
 
         @media (max-width: 768px) {
-            .score-dashboard {
-                grid-template-columns: 1fr;
+            .game-container {
+                padding: 1rem;
+                max-width: 100%;
+            }
+
+            .header {
+                margin-bottom: 2rem;
             }
             
             .crown-title {
-                font-size: 2.5rem;
+                font-size: 2rem;
+                line-height: 1.2;
             }
-            
-            .game-container {
+
+            .subtitle {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .game-mode-selector {
+                padding: 1.5rem;
+            }
+
+            .mode-buttons {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .mode-btn {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+                min-height: 48px; /* Touch target */
+            }
+
+            .score-dashboard {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .score-card {
                 padding: 1rem;
+            }
+
+            .score-value {
+                font-size: 1.5rem;
+            }
+
+            .quiz-container {
+                padding: 1.5rem;
+                margin: 1rem 0;
+                min-height: 500px;
+            }
+
+            .quiz-progress {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .progress-indicator {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .progress-step {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+
+            .progress-step::after {
+                width: 20px;
+            }
+
+            .question-title {
+                font-size: 1.5rem;
+                flex-direction: column;
+                text-align: center;
+                gap: 0.75rem;
+            }
+
+            .question-number {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .current-question {
+                padding: 1.5rem;
+            }
+
+            .scenario-context {
+                font-size: 0.9rem;
+                padding: 1rem;
+            }
+
+            .sub-question-card {
+                padding: 1rem;
+            }
+
+            .sub-question-title {
+                font-size: 1rem;
+                line-height: 1.4;
+            }
+
+            .answer-options {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .option-btn {
+                padding: 0.75rem;
+                font-size: 0.9rem;
+                min-height: 48px; /* Touch target */
+            }
+
+            .quiz-navigation {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+                margin-top: 2rem;
+                padding-top: 1.5rem;
+            }
+
+            .nav-btn {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+                min-height: 48px; /* Touch target */
+                width: 100%;
+                max-width: 200px;
+            }
+
+            .achievements-panel {
+                padding: 1.5rem;
+            }
+
+            .achievement-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 0.75rem;
+            }
+
+            .achievement {
+                padding: 0.75rem;
+            }
+
+            .achievement-icon {
+                font-size: 1.5rem;
+            }
+
+            .achievement-name {
+                font-size: 0.9rem;
+            }
+
+            .achievement-desc {
+                font-size: 0.75rem;
             }
 
             .detailed-breakdown {
                 grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .breakdown-card {
+                padding: 1rem;
+            }
+
+            .game-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .final-dashboard {
+                padding: 2rem 1rem;
+            }
+
+            .sovereignty-crown {
+                font-size: 4rem;
+            }
+
+            /* Quick mode improvements */
+            .crown-card {
+                padding: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .card-title {
+                font-size: 1.2rem;
+            }
+
+            .card-question {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+
+            .challenge-buttons {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .challenge-btn {
+                padding: 0.75rem;
+                font-size: 0.85rem;
+                min-height: 48px; /* Touch target */
+            }
+
+            /* Fix text wrapping */
+            .weight-indicator {
+                font-size: 0.75rem;
+                padding: 0.2rem 0.5rem;
+            }
+
+            /* Ensure no horizontal overflow */
+            * {
+                max-width: 100%;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+
+            /* Fix scenario panel on mobile */
+            .scenario-panel {
+                padding: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .scenario-story {
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .round-counter {
+                font-size: 0.9rem;
+            }
+
+            .threat-level {
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .game-container {
+                padding: 0.75rem;
+            }
+
+            .crown-title {
+                font-size: 1.75rem;
+            }
+
+            .quiz-container {
+                padding: 1rem;
+            }
+
+            .progress-step {
+                width: 30px;
+                height: 30px;
+                font-size: 0.9rem;
+            }
+
+            .question-title {
+                font-size: 1.25rem;
+            }
+
+            .question-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .current-question {
+                padding: 1rem;
+            }
+
+            .scenario-context {
+                padding: 0.75rem;
+                font-size: 0.85rem;
+            }
+
+            .sub-question-card {
+                padding: 0.75rem;
+            }
+
+            .sub-question-title {
+                font-size: 0.9rem;
+            }
+
+            .option-btn {
+                padding: 0.6rem;
+                font-size: 0.85rem;
+            }
+
+            /* Extra small screen adjustments */
+            .mode-buttons {
+                gap: 0.5rem;
+            }
+
+            .mode-btn {
+                font-size: 0.8rem;
+                padding: 0.6rem 0.8rem;
             }
         }
     </style>
@@ -851,6 +1169,13 @@
             <h3>🏆 Achievements</h3>
             <div class="achievement-grid" id="achievementGrid">
                 <!-- Achievements will be loaded dynamically -->
+            </div>
+        </div>
+
+        <div class="stats-panel" id="statsPanel" style="display: none;">
+            <h3>📊 Your Usage Stats</h3>
+            <div class="stats-summary" id="statsSummary">
+                <!-- Stats will be loaded dynamically -->
             </div>
         </div>
 
@@ -1055,6 +1380,12 @@
 
         function setGameMode(mode) {
             console.log('Setting game mode to:', mode);
+            
+            // Track game start if mode actually changes
+            if (mode !== gameState.mode) {
+                usageTracker.trackGameStart(mode);
+            }
+            
             gameState.mode = mode;
             
             // Update active button
@@ -1495,6 +1826,9 @@
             gameState.achievements.push(achievementId);
             const achievement = achievements.find(a => a.id === achievementId);
             
+            // Track achievement
+            usageTracker.trackAchievement(achievementId);
+            
             // Visual feedback
             showAchievementNotification(achievement);
             loadAchievements();
@@ -1523,12 +1857,56 @@
                     <div class="achievement-desc">${achievement.description}</div>
                 </div>
             `).join('');
+            
+            // Show stats panel if user has some activity
+            loadStatsPanel();
+        }
+
+        function loadStatsPanel() {
+            const analytics = usageTracker.getAnalytics();
+            const statsPanel = document.getElementById('statsPanel');
+            const statsSummary = document.getElementById('statsSummary');
+            
+            // Only show if user has some activity
+            if (analytics.summary.gamesStarted > 0) {
+                statsSummary.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-value">${analytics.summary.totalViews}</div>
+                        <div class="stat-label">Total Visits</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${analytics.summary.gamesCompleted}</div>
+                        <div class="stat-label">Games Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${analytics.summary.completionRate}</div>
+                        <div class="stat-label">Completion Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${analytics.summary.achievements}</div>
+                        <div class="stat-label">Achievements</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${analytics.byMode.quick.bestScore.toFixed(1)}</div>
+                        <div class="stat-label">Best Quick Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${analytics.summary.totalTimeSpent}</div>
+                        <div class="stat-label">Total Play Time</div>
+                    </div>
+                `;
+                statsPanel.style.display = 'block';
+            }
         }
 
         function showFinalResults() {
             const dashboard = document.getElementById('finalDashboard');
             const totalScore = Object.values(gameState.criteriaScores).reduce((sum, score) => sum + score, 0);
             const sovereigntyPercentage = Math.round((totalScore / 5) * 100);
+            
+            // Track game completion
+            const timeSpent = Date.now() - gameState.startTime;
+            usageTracker.trackGameComplete(gameState.mode, totalScore, timeSpent);
             
             // Determine sovereignty level
             let level;
@@ -1687,12 +2065,219 @@
             }
         }
 
+        // Usage tracking
+        const usageTracker = {
+            sessionId: generateSessionId(),
+            startTime: Date.now(),
+            
+            init() {
+                this.trackPageView();
+                this.loadStoredStats();
+                window.addEventListener('beforeunload', () => this.trackSessionEnd());
+            },
+            
+            generateSessionId() {
+                return Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+            },
+            
+            trackPageView() {
+                const stats = this.getStats();
+                stats.totalViews++;
+                stats.lastVisit = new Date().toISOString();
+                stats.sessions.push({
+                    id: this.sessionId,
+                    timestamp: new Date().toISOString(),
+                    userAgent: navigator.userAgent.substring(0, 100),
+                    screen: `${screen.width}x${screen.height}`,
+                    viewport: `${window.innerWidth}x${window.innerHeight}`
+                });
+                
+                // Keep only last 100 sessions
+                if (stats.sessions.length > 100) {
+                    stats.sessions = stats.sessions.slice(-100);
+                }
+                
+                this.saveStats(stats);
+                console.log('📊 Page view tracked:', stats.totalViews);
+            },
+            
+            trackGameStart(mode) {
+                const stats = this.getStats();
+                stats.gamesStarted++;
+                stats.gamesByMode[mode] = (stats.gamesByMode[mode] || 0) + 1;
+                this.saveStats(stats);
+                console.log('🎮 Game started:', mode);
+            },
+            
+            trackGameComplete(mode, score, timeSpent) {
+                const stats = this.getStats();
+                stats.gamesCompleted++;
+                stats.completionsByMode[mode] = (stats.completionsByMode[mode] || 0) + 1;
+                stats.totalTimeSpent += timeSpent;
+                
+                // Track scores
+                if (!stats.scores[mode]) stats.scores[mode] = [];
+                stats.scores[mode].push({
+                    score: score,
+                    timestamp: new Date().toISOString(),
+                    timeSpent: timeSpent
+                });
+                
+                // Keep only last 50 scores per mode
+                if (stats.scores[mode].length > 50) {
+                    stats.scores[mode] = stats.scores[mode].slice(-50);
+                }
+                
+                // Update best scores
+                if (!stats.bestScores[mode] || score > stats.bestScores[mode].score) {
+                    stats.bestScores[mode] = { score, timeSpent, timestamp: new Date().toISOString() };
+                }
+                
+                this.saveStats(stats);
+                console.log('🏆 Game completed:', mode, score);
+            },
+            
+            trackAchievement(achievementId) {
+                const stats = this.getStats();
+                if (!stats.achievements.includes(achievementId)) {
+                    stats.achievements.push(achievementId);
+                    stats.achievementTimestamps[achievementId] = new Date().toISOString();
+                    this.saveStats(stats);
+                    console.log('🏅 Achievement unlocked:', achievementId);
+                }
+            },
+            
+            trackSessionEnd() {
+                const sessionTime = Date.now() - this.startTime;
+                const stats = this.getStats();
+                stats.totalSessionTime += sessionTime;
+                
+                // Update current session
+                const currentSession = stats.sessions.find(s => s.id === this.sessionId);
+                if (currentSession) {
+                    currentSession.duration = sessionTime;
+                    currentSession.endTime = new Date().toISOString();
+                }
+                
+                this.saveStats(stats);
+                console.log('⏱️ Session ended, duration:', Math.round(sessionTime / 1000) + 's');
+            },
+            
+            getStats() {
+                try {
+                    const stored = localStorage.getItem('crown-game-stats');
+                    if (stored) {
+                        return JSON.parse(stored);
+                    }
+                } catch (e) {
+                    console.warn('Could not load stored stats:', e);
+                }
+                
+                return {
+                    totalViews: 0,
+                    gamesStarted: 0,
+                    gamesCompleted: 0,
+                    totalTimeSpent: 0,
+                    totalSessionTime: 0,
+                    achievements: [],
+                    achievementTimestamps: {},
+                    gamesByMode: {},
+                    completionsByMode: {},
+                    scores: {},
+                    bestScores: {},
+                    sessions: [],
+                    lastVisit: null,
+                    version: '1.0'
+                };
+            },
+            
+            saveStats(stats) {
+                try {
+                    localStorage.setItem('crown-game-stats', JSON.stringify(stats));
+                } catch (e) {
+                    console.warn('Could not save stats:', e);
+                }
+            },
+            
+            loadStoredStats() {
+                const stats = this.getStats();
+                if (stats.totalViews > 1) {
+                    console.log('📈 Welcome back! Total visits:', stats.totalViews);
+                    console.log('🎯 Games completed:', stats.gamesCompleted);
+                    console.log('🏆 Achievements:', stats.achievements.length);
+                }
+            },
+            
+            getAnalytics() {
+                const stats = this.getStats();
+                const sessionTime = Date.now() - this.startTime;
+                
+                return {
+                    summary: {
+                        totalViews: stats.totalViews,
+                        gamesStarted: stats.gamesStarted,
+                        gamesCompleted: stats.gamesCompleted,
+                        completionRate: stats.gamesStarted > 0 ? (stats.gamesCompleted / stats.gamesStarted * 100).toFixed(1) + '%' : '0%',
+                        totalTimeSpent: Math.round(stats.totalTimeSpent / 1000 / 60) + ' minutes',
+                        achievements: stats.achievements.length + '/8',
+                        currentSessionTime: Math.round(sessionTime / 1000) + ' seconds'
+                    },
+                    byMode: {
+                        quick: {
+                            started: stats.gamesByMode.quick || 0,
+                            completed: stats.completionsByMode.quick || 0,
+                            bestScore: stats.bestScores.quick?.score || 0,
+                            avgScore: this.calculateAverageScore(stats.scores.quick || [])
+                        },
+                        scenario: {
+                            started: stats.gamesByMode.scenario || 0,
+                            completed: stats.completionsByMode.scenario || 0,
+                            bestScore: stats.bestScores.scenario?.score || 0,
+                            avgScore: this.calculateAverageScore(stats.scores.scenario || [])
+                        },
+                        simulation: {
+                            started: stats.gamesByMode.simulation || 0,
+                            completed: stats.completionsByMode.simulation || 0,
+                            bestScore: stats.bestScores.simulation?.score || 0,
+                            avgScore: this.calculateAverageScore(stats.scores.simulation || [])
+                        }
+                    },
+                    recentScores: stats.scores,
+                    sessions: stats.sessions.slice(-10) // Last 10 sessions
+                };
+            },
+            
+            calculateAverageScore(scores) {
+                if (scores.length === 0) return 0;
+                const sum = scores.reduce((acc, s) => acc + s.score, 0);
+                return (sum / scores.length).toFixed(1);
+            }
+        };
+
+        function generateSessionId() {
+            return Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+        }
+
+        // Enhanced game functions with tracking
+        function setGameModeWithTracking(mode) {
+            usageTracker.trackGameStart(mode);
+            setGameMode(mode);
+        }
+
         // Initialize the game
         document.addEventListener('DOMContentLoaded', () => {
             createBackgroundParticles();
+            usageTracker.init();
             setGameMode('quick'); // Initialize with quick mode
             loadAchievements();
             gameState.startTime = Date.now();
+            
+            // Add analytics command for debugging
+            window.crownAnalytics = () => {
+                console.table(usageTracker.getAnalytics().summary);
+                console.log('📊 Full Analytics:', usageTracker.getAnalytics());
+                return usageTracker.getAnalytics();
+            };
         });
     </script>
 </body>

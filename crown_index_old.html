@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 CROWN Sovereignty Game - Advanced</title>
+    <style>
+        :root {
+            --primary: #6B46C1;
+            --primary-light: #8B5CF6;
+            --secondary: #F3F4F6;
+            --text: #1F2937;
+            --text-light: #6B7280;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --bg: #0F172A;
+            --card-bg: #1E293B;
+            --border: #334155;
+            --gold: #FCD34D;
+            --silver: #E5E7EB;
+            --bronze: #D97706;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--bg) 0%, #1E3A8A 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .game-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .crown-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--gold), #FFF, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+
+        .game-mode-selector {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--border);
+        }
+
+        .mode-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 1rem 2rem;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .mode-btn:hover, .mode-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .scenario-panel {
+            background: linear-gradient(135deg, var(--card-bg) 0%, #2D1B69 100%);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--primary);
+            display: none;
+        }
+
+        .scenario-panel.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        .quiz-container {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 2px solid var(--primary);
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .progress-indicator {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .progress-step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .progress-step.current {
+            background: var(--primary);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        .progress-step.completed {
+            background: var(--success);
+            color: white;
+        }
+
+        .progress-step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 30px;
+            height: 2px;
+            background: var(--border);
+            transform: translateY(-50%);
+        }
+
+        .progress-step:last-child::after {
+            display: none;
+        }
+
+        .progress-step.completed::after {
+            background: var(--success);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(107, 70, 193, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(107, 70, 193, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(107, 70, 193, 0); }
+        }
+
+        .question-container {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.4s ease;
+        }
+
+        .question-container.fade-out {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .question-container.fade-in {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        .current-question {
+            background: linear-gradient(135deg, rgba(107, 70, 193, 0.1), rgba(139, 92, 246, 0.05));
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 2px solid var(--primary);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .question-title {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .question-number {
+            background: var(--primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--border);
+        }
+
+        .nav-btn {
+            padding: 1rem 2rem;
+            border: 2px solid var(--primary);
+            background: var(--primary);
+            color: white;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(107, 70, 193, 0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .nav-btn.secondary {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        .sub-question-grid {
+            display: grid;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .sub-question-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .sub-question-card.answered {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .sub-question-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .weight-indicator {
+            background: var(--gold);
+            color: var(--text);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .answer-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .option-btn {
+            padding: 1rem;
+            border: 2px solid var(--border);
+            background: transparent;
+            color: white;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .option-btn.selected {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .round-indicator {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .round-counter {
+            background: var(--gold);
+            color: var(--text);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .scenario-story {
+            background: rgba(0,0,0,0.3);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--gold);
+            font-style: italic;
+        }
+
+        .threat-level {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 1rem;
+        }
+
+        .threat-low { background: var(--success); }
+        .threat-medium { background: var(--warning); color: var(--text); }
+        .threat-high { background: var(--danger); }
+
+        .crown-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            position: relative;
+            transition: all 0.3s ease;
+            transform: perspective(1000px) rotateY(0deg);
+            margin-bottom: 2rem;
+        }
+
+        .crown-card:hover {
+            transform: perspective(1000px) rotateY(-3deg) translateY(-5px);
+            border-color: var(--primary-light);
+            box-shadow: 0 20px 40px rgba(107, 70, 193, 0.3);
+        }
+
+        .crown-card.completed {
+            border-color: var(--success);
+            background: linear-gradient(135deg, var(--card-bg) 0%, #064E3B 100%);
+        }
+
+        .crown-card.partial {
+            border-color: var(--warning);
+            background: linear-gradient(135deg, var(--card-bg) 0%, #78350F 100%);
+        }
+
+        .crown-card.failed {
+            border-color: var(--danger);
+            background: linear-gradient(135deg, var(--card-bg) 0%, #7F1D1D 100%);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-letter {
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .card-difficulty {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .scenario-context {
+            background: rgba(0,0,0,0.2);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .sub-challenges {
+            margin: 1.5rem 0;
+        }
+
+        .sub-challenge {
+            background: rgba(255,255,255,0.05);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-left: 3px solid var(--primary);
+        }
+
+        .sub-challenge-question {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub-challenge-options {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .sub-option {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: white;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .sub-option:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .sub-option.selected {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .challenge-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .challenge-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .challenge-btn:hover::before {
+            left: 100%;
+        }
+
+        .sovereign-btn {
+            background: linear-gradient(45deg, var(--success), #059669);
+            color: white;
+        }
+
+        .partial-btn {
+            background: linear-gradient(45deg, var(--warning), #D97706);
+            color: white;
+        }
+
+        .dependent-btn {
+            background: linear-gradient(45deg, var(--danger), #DC2626);
+            color: white;
+        }
+
+        .score-dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .score-card {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .score-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .score-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .achievements-panel {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--border);
+        }
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .achievement {
+            background: rgba(255,255,255,0.05);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .achievement.unlocked {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, rgba(252, 211, 77, 0.1), rgba(252, 211, 77, 0.05));
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px rgba(252, 211, 77, 0.5); }
+            to { box-shadow: 0 0 20px rgba(252, 211, 77, 0.8); }
+        }
+
+        .achievement-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-name {
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+
+        .achievement-desc {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .risk-matrix {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 2px solid var(--border);
+        }
+
+        .risk-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .risk-cell {
+            aspect-ratio: 1;
+            border-radius: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .risk-low { background: var(--success); }
+        .risk-medium { background: var(--warning); color: var(--text); }
+        .risk-high { background: var(--danger); }
+
+        .final-dashboard {
+            background: linear-gradient(135deg, var(--card-bg) 0%, var(--primary) 100%);
+            border-radius: 1rem;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 2rem;
+            border: 3px solid var(--gold);
+            display: none;
+        }
+
+        .final-dashboard.show {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .sovereignty-crown {
+            font-size: 6rem;
+            margin-bottom: 1rem;
+            animation: crownFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes crownFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(2deg); }
+        }
+
+        .detailed-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .breakdown-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .radar-chart {
+            width: 300px;
+            height: 300px;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .game-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 0.5rem;
+        }
+
+        .threat-simulation {
+            background: linear-gradient(135deg, #7F1D1D 0%, var(--danger) 100%);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 2px solid var(--danger);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .threat-simulation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,0,0,0.1), transparent);
+            animation: threatScan 3s infinite;
+        }
+
+        @keyframes threatScan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .score-dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .crown-title {
+                font-size: 2.5rem;
+            }
+            
+            .game-container {
+                padding: 1rem;
+            }
+
+            .detailed-breakdown {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="game-container">
+        <header class="header">
+            <h1 class="crown-title">👑 CROWN Sovereignty Game</h1>
+            <p class="subtitle">Advanced AI Sovereignty Assessment & Simulation Platform</p>
+        </header>
+
+        <div class="game-mode-selector">
+            <h3 style="text-align: center; margin-bottom: 1rem;">🎯 Choose Your Assessment Mode</h3>
+            <div class="mode-buttons">
+                <button class="mode-btn active" onclick="setGameMode('quick')" data-mode="quick">
+                    ⚡ Quick Assessment
+                </button>
+                <button class="mode-btn" onclick="setGameMode('scenario')" data-mode="scenario">
+                    🎭 Scenario Mode
+                </button>
+                <button class="mode-btn" onclick="setGameMode('simulation')" data-mode="simulation">
+                    🔬 Threat Simulation
+                </button>
+            </div>
+        </div>
+
+        <div class="scenario-panel" id="scenarioPanel">
+            <div class="round-indicator">
+                <span class="round-counter" id="roundCounter">Round 1/3</span>
+                <span class="threat-level threat-low" id="threatLevel">Low Threat</span>
+            </div>
+            <div class="scenario-story" id="scenarioStory">
+                Loading scenario...
+            </div>
+        </div>
+
+        <div class="score-dashboard">
+            <div class="score-card">
+                <div class="score-value" id="totalScore">0</div>
+                <div class="score-label">Total Score</div>
+            </div>
+            <div class="score-card">
+                <div class="score-value" id="sovereigntyPercentage">0%</div>
+                <div class="score-label">Sovereignty</div>
+            </div>
+            <div class="score-card">
+                <div class="score-value" id="riskLevel">Unknown</div>
+                <div class="score-label">Risk Level</div>
+            </div>
+        </div>
+
+        <div id="gameContent">
+            <!-- Dynamic content will be loaded here -->
+        </div>
+
+        <div class="achievements-panel">
+            <h3>🏆 Achievements</h3>
+            <div class="achievement-grid" id="achievementGrid">
+                <!-- Achievements will be loaded dynamically -->
+            </div>
+        </div>
+
+        <div class="risk-matrix" id="riskMatrix" style="display: none;">
+            <h3>🎯 Risk Assessment Matrix</h3>
+            <p>Your sovereignty profile mapped against common threat vectors:</p>
+            <div class="risk-grid" id="riskGrid">
+                <!-- Risk cells will be populated dynamically -->
+            </div>
+        </div>
+
+        <div class="final-dashboard" id="finalDashboard">
+            <div class="sovereignty-crown" id="sovereigntyCrown">👑</div>
+            <h2 id="finalTitle">Assessment Complete!</h2>
+            <p id="finalDescription"></p>
+            
+            <div class="detailed-breakdown" id="detailedBreakdown">
+                <!-- Detailed analysis will be populated -->
+            </div>
+
+            <div class="game-stats" id="gameStats">
+                <!-- Game statistics will be populated -->
+            </div>
+
+            <button class="challenge-btn sovereign-btn" onclick="resetGame()" style="margin-top: 2rem;">
+                🔄 New Assessment
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let gameState = {
+            mode: 'quick',
+            round: 1,
+            maxRounds: 3,
+            currentScenario: null,
+            criteriaScores: { C: 0, R: 0, O: 0, W: 0, N: 0 },
+            detailedAnswers: {},
+            totalScore: 0,
+            achievements: [],
+            startTime: null,
+            threatLevel: 'low',
+            currentQuestionIndex: 0,
+            questionOrder: ['C', 'R', 'O', 'W', 'N'],
+            currentQuestionAnswers: {}
+        };
+
+        const scenarios = {
+            round1: {
+                threat: 'low',
+                title: 'Peaceful Operations',
+                story: 'Your AI system is operating in normal conditions. All external services are functioning normally, and there are no immediate threats to your infrastructure.',
+                challenges: {
+                    C: {
+                        context: 'During routine maintenance, you need to safely shut down your AI system.',
+                        subChallenges: [
+                            { question: 'Can you access physical power controls?', weight: 0.3 },
+                            { question: 'Do you have network isolation capabilities?', weight: 0.4 },
+                            { question: 'Can you disable API endpoints instantly?', weight: 0.3 }
+                        ]
+                    },
+                    R: {
+                        context: 'You want to update your model with new training data and modify inference logic.',
+                        subChallenges: [
+                            { question: 'Do you have source code access?', weight: 0.25 },
+                            { question: 'Can you retrain models independently?', weight: 0.35 },
+                            { question: 'Do you control the data pipeline?', weight: 0.4 }
+                        ]
+                    },
+                    O: {
+                        context: 'Your organization wants to ensure complete control over AI infrastructure.',
+                        subChallenges: [
+                            { question: 'Do you own your compute hardware?', weight: 0.4 },
+                            { question: 'Are datasets stored on your infrastructure?', weight: 0.35 },
+                            { question: 'Do you control cloud resources?', weight: 0.25 }
+                        ]
+                    },
+                    W: {
+                        context: 'New regulations are announced that could affect AI operations.',
+                        subChallenges: [
+                            { question: 'Can you operate without external licenses?', weight: 0.4 },
+                            { question: 'Are you immune to supply chain disruptions?', weight: 0.3 },
+                            { question: 'Can you function if internet access is limited?', weight: 0.3 }
+                        ]
+                    },
+                    N: {
+                        context: 'Stakeholders need clarity on AI governance and decision-making processes.',
+                        subChallenges: [
+                            { question: 'Is there documented governance structure?', weight: 0.35 },
+                            { question: 'Are decision processes publicly available?', weight: 0.35 },
+                            { question: 'Is there clear accountability chain?', weight: 0.3 }
+                        ]
+                    }
+                }
+            },
+            round2: {
+                threat: 'medium',
+                title: 'Escalating Tensions',
+                story: 'Geopolitical tensions are rising. Some cloud providers are experiencing outages, and new AI regulations are being discussed. Your system faces moderate external pressures.',
+                challenges: {
+                    C: {
+                        context: 'Cloud services are experiencing intermittent outages. You need emergency shutdown capabilities.',
+                        subChallenges: [
+                            { question: 'Can you shutdown without cloud dependencies?', weight: 0.5 },
+                            { question: 'Do you have redundant control systems?', weight: 0.3 },
+                            { question: 'Can you isolate from compromised networks?', weight: 0.2 }
+                        ]
+                    },
+                    R: {
+                        context: 'Your primary model provider announces API changes that could break your system.',
+                        subChallenges: [
+                            { question: 'Can you switch model providers instantly?', weight: 0.4 },
+                            { question: 'Do you have model weights stored locally?', weight: 0.4 },
+                            { question: 'Can you modify inference code rapidly?', weight: 0.2 }
+                        ]
+                    },
+                    O: {
+                        context: 'Major cloud providers announce service restrictions for your region.',
+                        subChallenges: [
+                            { question: 'Can you migrate to private infrastructure?', weight: 0.5 },
+                            { question: 'Do you have data sovereignty protections?', weight: 0.3 },
+                            { question: 'Can you operate air-gapped?', weight: 0.2 }
+                        ]
+                    },
+                    W: {
+                        context: 'New export controls target AI technology, and some licenses are revoked.',
+                        subChallenges: [
+                            { question: 'Can you operate without restricted technologies?', weight: 0.4 },
+                            { question: 'Are your dependencies sanction-proof?', weight: 0.4 },
+                            { question: 'Can you maintain operations if isolated?', weight: 0.2 }
+                        ]
+                    },
+                    N: {
+                        context: 'Regulators demand transparency about AI decision-making and accountability.',
+                        subChallenges: [
+                            { question: 'Can you provide complete audit trails?', weight: 0.4 },
+                            { question: 'Are all stakeholders clearly identified?', weight: 0.3 },
+                            { question: 'Can you prove compliance independently?', weight: 0.3 }
+                        ]
+                    }
+                }
+            },
+            round3: {
+                threat: 'high',
+                title: 'Crisis Mode',
+                story: 'A major crisis has erupted. Internet infrastructure is under attack, AI services are being weaponized, and emergency protocols are activated. Your sovereignty is tested to its limits.',
+                challenges: {
+                    C: {
+                        context: 'Cyber attacks are targeting AI infrastructure. Immediate shutdown may be necessary for security.',
+                        subChallenges: [
+                            { question: 'Can you emergency-stop under active attack?', weight: 0.6 },
+                            { question: 'Do you have airgapped shutdown procedures?', weight: 0.3 },
+                            { question: 'Can you protect against remote takeover?', weight: 0.1 }
+                        ]
+                    },
+                    R: {
+                        context: 'Your AI models may be compromised. You need to inspect and rebuild everything from scratch.',
+                        subChallenges: [
+                            { question: 'Can you audit model weights for tampering?', weight: 0.4 },
+                            { question: 'Can you rebuild training pipeline offline?', weight: 0.4 },
+                            { question: 'Do you have secure development environment?', weight: 0.2 }
+                        ]
+                    },
+                    O: {
+                        context: 'All major cloud providers are compromised or unavailable. You must maintain operations independently.',
+                        subChallenges: [
+                            { question: 'Can you operate on isolated hardware?', weight: 0.5 },
+                            { question: 'Do you have offline data backups?', weight: 0.3 },
+                            { question: 'Can you generate power independently?', weight: 0.2 }
+                        ]
+                    },
+                    W: {
+                        context: 'Global AI moratorium is declared. All AI systems must prove sovereignty or face shutdown.',
+                        subChallenges: [
+                            { question: 'Can you prove independence from foreign tech?', weight: 0.4 },
+                            { question: 'Can you operate without global supply chains?', weight: 0.4 },
+                            { question: 'Do you have legal protection frameworks?', weight: 0.2 }
+                        ]
+                    },
+                    N: {
+                        context: 'In crisis mode, clear command structure and accountability become critical for survival.',
+                        subChallenges: [
+                            { question: 'Is there unambiguous command authority?', weight: 0.5 },
+                            { question: 'Can decisions be made without external approval?', weight: 0.3 },
+                            { question: 'Are emergency protocols documented and tested?', weight: 0.2 }
+                        ]
+                    }
+                }
+            }
+        };
+
+        const achievements = [
+            { id: 'first_assessment', name: 'First Steps', description: 'Complete your first assessment', icon: '🎯' },
+            { id: 'sovereignty_seeker', name: 'Sovereignty Seeker', description: 'Score 3+ in any round', icon: '🔍' },
+            { id: 'crisis_ready', name: 'Crisis Ready', description: 'Complete Crisis Mode assessment', icon: '⚡' },
+            { id: 'full_sovereign', name: 'Full Sovereign', description: 'Achieve perfect score in any round', icon: '👑' },
+            { id: 'resilient', name: 'Resilient', description: 'Score high on Withstand Pressure', icon: '🛡️' },
+            { id: 'independent', name: 'Independent', description: 'Score high on Own the Stack', icon: '🏰' },
+            { id: 'transparent', name: 'Transparent', description: 'Score high on Name the Rules', icon: '📜' },
+            { id: 'speed_demon', name: 'Speed Demon', description: 'Complete assessment in under 2 minutes', icon: '⚡' }
+        ];
+
+        function setGameMode(mode) {
+            console.log('Setting game mode to:', mode);
+            gameState.mode = mode;
+            
+            // Update active button
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-mode') === mode) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Show/hide scenario panel
+            const scenarioPanel = document.getElementById('scenarioPanel');
+            if (mode === 'scenario' || mode === 'simulation') {
+                scenarioPanel.classList.add('show');
+                loadCurrentScenario();
+            } else {
+                scenarioPanel.classList.remove('show');
+            }
+
+            resetGame();
+            loadGameContent();
+            console.log('Game mode set successfully');
+        }
+
+        function loadCurrentScenario() {
+            const scenario = scenarios[`round${gameState.round}`];
+            if (!scenario) return;
+
+            document.getElementById('roundCounter').textContent = `Round ${gameState.round}/${gameState.maxRounds}`;
+            document.getElementById('threatLevel').textContent = `${scenario.threat.toUpperCase()} THREAT`;
+            document.getElementById('threatLevel').className = `threat-level threat-${scenario.threat}`;
+            document.getElementById('scenarioStory').innerHTML = `
+                <h4>${scenario.title}</h4>
+                <p>${scenario.story}</p>
+            `;
+        }
+
+        function loadGameContent() {
+            console.log('Loading game content for mode:', gameState.mode);
+            const gameContent = document.getElementById('gameContent');
+            const scenario = scenarios[`round${gameState.round}`];
+            
+            if (gameState.mode === 'quick') {
+                console.log('Creating quick mode HTML');
+                gameContent.innerHTML = createQuickModeHTML();
+            } else {
+                console.log('Creating scenario mode HTML');
+                gameContent.innerHTML = createScenarioModeHTML(scenario);
+                loadCurrentQuestion();
+            }
+
+            updateDashboard();
+            console.log('Game content loaded');
+        }
+
+        function loadCurrentQuestion() {
+            const scenario = scenarios[`round${gameState.round}`];
+            const criterion = gameState.questionOrder[gameState.currentQuestionIndex];
+            const challenge = scenario.challenges[criterion];
+            const info = getCriterionInfo(criterion);
+            
+            const questionContainer = document.getElementById('questionContainer');
+            if (!questionContainer) return;
+
+            questionContainer.innerHTML = `
+                <div class="current-question">
+                    <div class="question-header">
+                        <div class="question-title">
+                            <div class="question-number">${criterion}</div>
+                            <div>
+                                <div>${info.title}</div>
+                                <div style="font-size: 1rem; font-weight: normal; color: var(--text-light);">
+                                    ${info.question}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="scenario-context">
+                        <h4>📖 Scenario Context</h4>
+                        <p>${challenge.context}</p>
+                    </div>
+
+                    <div class="sub-question-grid">
+                        ${challenge.subChallenges.map((sub, index) => `
+                            <div class="sub-question-card" data-sub-index="${index}">
+                                <div class="sub-question-title">${sub.question}</div>
+                                <div class="weight-indicator">Weight: ${(sub.weight * 100).toFixed(0)}%</div>
+                                <div class="answer-options">
+                                    <button class="option-btn" onclick="selectSubAnswer('${criterion}', ${index}, 'yes')" data-value="yes">
+                                        ✅ Yes
+                                    </button>
+                                    <button class="option-btn" onclick="selectSubAnswer('${criterion}', ${index}, 'partial')" data-value="partial">
+                                        ⚠️ Partial
+                                    </button>
+                                    <button class="option-btn" onclick="selectSubAnswer('${criterion}', ${index}, 'no')" data-value="no">
+                                        ❌ No
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            updateQuestionProgress();
+            updateNavigationButtons();
+        }
+
+        function selectSubAnswer(criterion, subIndex, value) {
+            if (!gameState.currentQuestionAnswers[criterion]) {
+                gameState.currentQuestionAnswers[criterion] = {};
+            }
+            
+            gameState.currentQuestionAnswers[criterion][subIndex] = value;
+            
+            // Update visual feedback
+            const subCard = document.querySelector(`[data-sub-index="${subIndex}"]`);
+            const options = subCard.querySelectorAll('.option-btn');
+            
+            options.forEach(opt => opt.classList.remove('selected'));
+            options.forEach(opt => {
+                if (opt.dataset.value === value) {
+                    opt.classList.add('selected');
+                }
+            });
+            
+            subCard.classList.add('answered');
+            
+            updateNavigationButtons();
+        }
+
+        function updateQuestionProgress() {
+            const questionCounter = document.getElementById('questionCounter');
+            if (questionCounter) {
+                questionCounter.textContent = `Question ${gameState.currentQuestionIndex + 1} of 5`;
+            }
+
+            // Update progress steps
+            document.querySelectorAll('.progress-step').forEach((step, index) => {
+                step.classList.remove('current', 'completed');
+                if (index < gameState.currentQuestionIndex) {
+                    step.classList.add('completed');
+                } else if (index === gameState.currentQuestionIndex) {
+                    step.classList.add('current');
+                }
+            });
+        }
+
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const progressText = document.getElementById('progressText');
+            
+            if (!prevBtn || !nextBtn) return;
+
+            // Previous button
+            prevBtn.disabled = gameState.currentQuestionIndex === 0;
+            
+            // Next button - check if all sub-questions are answered
+            const currentCriterion = gameState.questionOrder[gameState.currentQuestionIndex];
+            const scenario = scenarios[`round${gameState.round}`];
+            const currentChallenge = scenario.challenges[currentCriterion];
+            const requiredAnswers = currentChallenge.subChallenges.length;
+            const providedAnswers = Object.keys(gameState.currentQuestionAnswers[currentCriterion] || {}).length;
+            
+            const allAnswered = providedAnswers === requiredAnswers;
+            nextBtn.disabled = !allAnswered;
+            
+            // Update progress text
+            if (progressText) {
+                if (allAnswered) {
+                    if (gameState.currentQuestionIndex === 4) {
+                        nextBtn.textContent = 'Complete Assessment →';
+                        progressText.textContent = 'Ready to complete assessment!';
+                    } else {
+                        progressText.textContent = 'Ready for next question!';
+                    }
+                } else {
+                    progressText.textContent = `Answer ${requiredAnswers - providedAnswers} more question(s) to continue`;
+                }
+            }
+        }
+
+        function nextQuestion() {
+            // Calculate score for current question
+            calculateCurrentQuestionScore();
+            
+            if (gameState.currentQuestionIndex < 4) {
+                // Transition to next question
+                const questionContainer = document.getElementById('questionContainer');
+                questionContainer.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    gameState.currentQuestionIndex++;
+                    loadCurrentQuestion();
+                    questionContainer.classList.remove('fade-out');
+                    questionContainer.classList.add('fade-in');
+                    
+                    setTimeout(() => {
+                        questionContainer.classList.remove('fade-in');
+                    }, 400);
+                }, 200);
+            } else {
+                // Complete the round
+                calculateCurrentQuestionScore();
+                checkGameComplete();
+            }
+        }
+
+        function previousQuestion() {
+            if (gameState.currentQuestionIndex > 0) {
+                const questionContainer = document.getElementById('questionContainer');
+                questionContainer.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    gameState.currentQuestionIndex--;
+                    loadCurrentQuestion();
+                    questionContainer.classList.remove('fade-out');
+                    questionContainer.classList.add('fade-in');
+                    
+                    setTimeout(() => {
+                        questionContainer.classList.remove('fade-in');
+                    }, 400);
+                }, 200);
+            }
+        }
+
+        function calculateCurrentQuestionScore() {
+            const currentCriterion = gameState.questionOrder[gameState.currentQuestionIndex];
+            const scenario = scenarios[`round${gameState.round}`];
+            const challenge = scenario.challenges[currentCriterion];
+            let score = 0;
+
+            if (gameState.currentQuestionAnswers[currentCriterion]) {
+                challenge.subChallenges.forEach((sub, index) => {
+                    const answer = gameState.currentQuestionAnswers[currentCriterion][index];
+                    if (answer) {
+                        const points = answer === 'yes' ? 1 : answer === 'partial' ? 0.5 : 0;
+                        score += points * sub.weight;
+                    }
+                });
+            }
+
+            gameState.criteriaScores[currentCriterion] = score;
+            updateDashboard();
+        }
+
+        function createQuickModeHTML() {
+            return `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem;">
+                    ${Object.keys(scenarios.round1.challenges).map(criterion => createQuickCriterionCard(criterion)).join('')}
+                </div>
+            `;
+        }
+
+        function createQuickCriterionCard(criterion) {
+            const info = getCriterionInfo(criterion);
+            return `
+                <div class="crown-card" data-criterion="${criterion}">
+                    <div class="card-header">
+                        <div class="card-letter">${criterion}</div>
+                        <div class="card-difficulty">Quick Mode</div>
+                    </div>
+                    <div class="card-title">${info.title}</div>
+                    <div class="card-question">${info.question}</div>
+                    <div class="challenge-buttons">
+                        <button class="challenge-btn sovereign-btn" onclick="answerQuickChallenge('${criterion}', 'sovereign')">
+                            ✅ Fully Sovereign
+                        </button>
+                        <button class="challenge-btn partial-btn" onclick="answerQuickChallenge('${criterion}', 'partial')">
+                            ⚠️ Partially Dependent
+                        </button>
+                        <button class="challenge-btn dependent-btn" onclick="answerQuickChallenge('${criterion}', 'dependent')">
+                            ❌ Fully Dependent
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createScenarioModeHTML(scenario) {
+            return `
+                <div class="quiz-container">
+                    <div class="quiz-progress">
+                        <div class="progress-indicator">
+                            ${['C', 'R', 'O', 'W', 'N'].map((letter, index) => `
+                                <div class="progress-step ${index === 0 ? 'current' : ''}" data-step="${index}">
+                                    ${letter}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div style="color: var(--text-light);">
+                            <span id="questionCounter">Question 1 of 5</span>
+                        </div>
+                    </div>
+                    
+                    <div class="question-container" id="questionContainer">
+                        <!-- Current question will be loaded here -->
+                    </div>
+                    
+                    <div class="quiz-navigation">
+                        <button class="nav-btn secondary" id="prevBtn" onclick="previousQuestion()" disabled>
+                            ← Previous
+                        </button>
+                        <div>
+                            <span id="progressText">Answer the sub-questions to continue</span>
+                        </div>
+                        <button class="nav-btn" id="nextBtn" onclick="nextQuestion()" disabled>
+                            Next →
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+
+        function getCriterionInfo(criterion) {
+            const info = {
+                C: { title: 'Cut Off', question: 'Can you shut the system down yourself in seconds at the power, network, or API layer?' },
+                R: { title: 'Rewrite', question: 'Can you inspect and change the model, code, and data pipeline at will?' },
+                O: { title: 'Own the Stack', question: 'Are compute, cloud, and critical datasets under your jurisdiction and control?' },
+                W: { title: 'Withstand Pressure', question: 'Would sanctions, license changes, or remote updates leave you unable to operate?' },
+                N: { title: 'Name the Rules', question: 'Is there a clear, public chain of authority and accountability?' }
+            };
+            return info[criterion];
+        }
+
+        function answerQuickChallenge(criterion, level) {
+            const scores = { sovereign: 1, partial: 0.5, dependent: 0 };
+            gameState.criteriaScores[criterion] = scores[level];
+            
+            updateQuickCardVisual(criterion, level);
+            updateDashboard();
+            checkGameComplete();
+        }
+
+
+        function updateQuickCardVisual(criterion, level) {
+            const card = document.querySelector(`[data-criterion="${criterion}"]`);
+            const className = level === 'sovereign' ? 'completed' : level === 'partial' ? 'partial' : 'failed';
+            
+            card.classList.add(className);
+            disableCard(card);
+            
+            if (level === 'sovereign') {
+                createCelebrationParticles(card);
+            }
+        }
+
+
+        function disableCard(card) {
+            const buttons = card.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.style.opacity = '0.6';
+                btn.style.cursor = 'not-allowed';
+            });
+        }
+
+        function updateDashboard() {
+            const totalScore = Object.values(gameState.criteriaScores).reduce((sum, score) => sum + score, 0);
+            const sovereigntyPercentage = Math.round((totalScore / 5) * 100);
+            
+            const totalScoreEl = document.getElementById('totalScore');
+            const sovereigntyEl = document.getElementById('sovereigntyPercentage');
+            const riskLevelEl = document.getElementById('riskLevel');
+            
+            if (totalScoreEl) totalScoreEl.textContent = totalScore.toFixed(1);
+            if (sovereigntyEl) sovereigntyEl.textContent = `${sovereigntyPercentage}%`;
+            
+            // Update risk level
+            const riskLevel = sovereigntyPercentage >= 80 ? 'Low' : sovereigntyPercentage >= 50 ? 'Medium' : 'High';
+            if (riskLevelEl) {
+                riskLevelEl.textContent = riskLevel;
+                riskLevelEl.style.color = 
+                    riskLevel === 'Low' ? '#10B981' : 
+                    riskLevel === 'Medium' ? '#F59E0B' : '#EF4444';
+            }
+
+            checkAchievements();
+        }
+
+        function checkGameComplete() {
+            const answeredCount = Object.values(gameState.criteriaScores).filter(score => score > 0).length;
+            console.log('Answered count:', answeredCount);
+            
+            if (answeredCount === 5) {
+                if ((gameState.mode === 'scenario' || gameState.mode === 'simulation') && gameState.round < gameState.maxRounds) {
+                    setTimeout(nextRound, 2000);
+                } else {
+                    setTimeout(showFinalResults, 1000);
+                }
+            }
+        }
+
+        function nextRound() {
+            gameState.round++;
+            gameState.criteriaScores = { C: 0, R: 0, O: 0, W: 0, N: 0 };
+            gameState.detailedAnswers = {};
+            gameState.currentQuestionAnswers = {};
+            gameState.currentQuestionIndex = 0;
+            
+            loadCurrentScenario();
+            loadGameContent();
+        }
+
+        function checkAchievements() {
+            const totalScore = Object.values(gameState.criteriaScores).reduce((sum, score) => sum + score, 0);
+            
+            // Check various achievement conditions
+            if (!gameState.achievements.includes('first_assessment') && Object.values(gameState.criteriaScores).some(s => s > 0)) {
+                unlockAchievement('first_assessment');
+            }
+            
+            if (!gameState.achievements.includes('sovereignty_seeker') && totalScore >= 3) {
+                unlockAchievement('sovereignty_seeker');
+            }
+            
+            if (!gameState.achievements.includes('full_sovereign') && totalScore === 5) {
+                unlockAchievement('full_sovereign');
+            }
+            
+            if (!gameState.achievements.includes('crisis_ready') && gameState.mode === 'simulation' && gameState.round >= 3) {
+                unlockAchievement('crisis_ready');
+            }
+
+            // Time-based achievements
+            if (gameState.startTime && !gameState.achievements.includes('speed_demon')) {
+                const timeElapsed = (Date.now() - gameState.startTime) / 1000;
+                if (timeElapsed < 120 && Object.values(gameState.criteriaScores).filter(s => s > 0).length === 5) {
+                    unlockAchievement('speed_demon');
+                }
+            }
+        }
+
+        function unlockAchievement(achievementId) {
+            gameState.achievements.push(achievementId);
+            const achievement = achievements.find(a => a.id === achievementId);
+            
+            // Visual feedback
+            showAchievementNotification(achievement);
+            loadAchievements();
+        }
+
+        function showAchievementNotification(achievement) {
+            const notification = document.createElement('div');
+            notification.innerHTML = `
+                <div style="position: fixed; top: 20px; right: 20px; background: var(--gold); color: var(--text); padding: 1rem 2rem; border-radius: 0.5rem; font-weight: bold; z-index: 1000; animation: slideInRight 0.5s ease;">
+                    ${achievement.icon} Achievement Unlocked: ${achievement.name}
+                </div>
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        function loadAchievements() {
+            const grid = document.getElementById('achievementGrid');
+            grid.innerHTML = achievements.map(achievement => `
+                <div class="achievement ${gameState.achievements.includes(achievement.id) ? 'unlocked' : ''}">
+                    <div class="achievement-icon">${achievement.icon}</div>
+                    <div class="achievement-name">${achievement.name}</div>
+                    <div class="achievement-desc">${achievement.description}</div>
+                </div>
+            `).join('');
+        }
+
+        function showFinalResults() {
+            const dashboard = document.getElementById('finalDashboard');
+            const totalScore = Object.values(gameState.criteriaScores).reduce((sum, score) => sum + score, 0);
+            const sovereigntyPercentage = Math.round((totalScore / 5) * 100);
+            
+            // Determine sovereignty level
+            let level;
+            if (sovereigntyPercentage >= 90) level = { name: 'Supreme Sovereign', class: 'level-sovereign' };
+            else if (sovereigntyPercentage >= 75) level = { name: 'True Sovereign', class: 'level-sovereign' };
+            else if (sovereigntyPercentage >= 60) level = { name: 'Strategic Independence', class: 'level-dependency' };
+            else if (sovereigntyPercentage >= 40) level = { name: 'Strategic Dependency', class: 'level-dependency' };
+            else level = { name: 'Digital Vassalage', class: 'level-vassalage' };
+
+            document.getElementById('finalTitle').textContent = `${level.name} (${totalScore.toFixed(1)}/5)`;
+            document.getElementById('finalDescription').textContent = `You achieved ${sovereigntyPercentage}% sovereignty across all criteria.`;
+
+            // Create detailed breakdown
+            createDetailedBreakdown();
+            createGameStats();
+            
+            dashboard.classList.add('show');
+            
+            if (totalScore >= 4.5) {
+                createMassiveCelebration();
+            }
+        }
+
+        function createDetailedBreakdown() {
+            const breakdown = document.getElementById('detailedBreakdown');
+            breakdown.innerHTML = Object.keys(gameState.criteriaScores).map(criterion => {
+                const score = gameState.criteriaScores[criterion];
+                const percentage = Math.round(score * 100);
+                const info = getCriterionInfo(criterion);
+                
+                return `
+                    <div class="breakdown-card">
+                        <h4>${criterion}: ${info.title}</h4>
+                        <div style="font-size: 1.5rem; font-weight: bold; margin: 1rem 0; color: ${score >= 0.8 ? 'var(--success)' : score >= 0.4 ? 'var(--warning)' : 'var(--danger)'};">
+                            ${percentage}%
+                        </div>
+                        <div class="progress-bar" style="height: 8px;">
+                            <div class="progress-fill" style="width: ${percentage}%; background: ${score >= 0.8 ? 'var(--success)' : score >= 0.4 ? 'var(--warning)' : 'var(--danger)'};"></div>
+                        </div>
+                        <p style="font-size: 0.9rem; margin-top: 1rem;">${getScoreAdvice(criterion, score)}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function createGameStats() {
+            const stats = document.getElementById('gameStats');
+            const playTime = gameState.startTime ? Math.round((Date.now() - gameState.startTime) / 1000) : 0;
+            
+            stats.innerHTML = `
+                <div class="stat-item">
+                    <div style="font-size: 1.5rem;">⏱️</div>
+                    <div>${playTime}s</div>
+                    <div>Play Time</div>
+                </div>
+                <div class="stat-item">
+                    <div style="font-size: 1.5rem;">🎯</div>
+                    <div>${gameState.round}</div>
+                    <div>Rounds</div>
+                </div>
+                <div class="stat-item">
+                    <div style="font-size: 1.5rem;">🏆</div>
+                    <div>${gameState.achievements.length}</div>
+                    <div>Achievements</div>
+                </div>
+                <div class="stat-item">
+                    <div style="font-size: 1.5rem;">📊</div>
+                    <div>${gameState.mode.toUpperCase()}</div>
+                    <div>Mode</div>
+                </div>
+            `;
+        }
+
+        function getScoreAdvice(criterion, score) {
+            const advice = {
+                C: score >= 0.8 ? 'Excellent shutdown control!' : score >= 0.4 ? 'Improve emergency procedures.' : 'Critical: Gain shutdown control.',
+                R: score >= 0.8 ? 'Full code sovereignty!' : score >= 0.4 ? 'Increase code control.' : 'Critical: Gain code access.',
+                O: score >= 0.8 ? 'Infrastructure sovereignty!' : score >= 0.4 ? 'Reduce cloud dependencies.' : 'Critical: Own your stack.',
+                W: score >= 0.8 ? 'Highly resilient!' : score >= 0.4 ? 'Strengthen independence.' : 'Critical: Reduce vulnerabilities.',
+                N: score >= 0.8 ? 'Clear governance!' : score >= 0.4 ? 'Improve transparency.' : 'Critical: Establish accountability.'
+            };
+            return advice[criterion];
+        }
+
+        function resetGame() {
+            gameState.criteriaScores = { C: 0, R: 0, O: 0, W: 0, N: 0 };
+            gameState.detailedAnswers = {};
+            gameState.currentQuestionAnswers = {};
+            gameState.currentQuestionIndex = 0;
+            gameState.round = 1;
+            gameState.startTime = Date.now();
+            
+            const finalDashboard = document.getElementById('finalDashboard');
+            if (finalDashboard) {
+                finalDashboard.classList.remove('show');
+            }
+            
+            updateDashboard();
+            
+            if (gameState.mode !== 'quick') {
+                loadCurrentScenario();
+                // Reload the first question for sequential modes
+                setTimeout(() => {
+                    loadCurrentQuestion();
+                }, 100);
+            }
+        }
+
+        function createCelebrationParticles(element) {
+            const rect = element.getBoundingClientRect();
+            
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.position = 'fixed';
+                particle.style.left = (rect.left + rect.width / 2) + 'px';
+                particle.style.top = (rect.top + rect.height / 2) + 'px';
+                particle.style.background = `hsl(${Math.random() * 60 + 40}, 70%, 60%)`;
+                particle.style.animation = `float ${Math.random() * 3 + 2}s linear`;
+                particle.style.pointerEvents = 'none';
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 5000);
+            }
+        }
+
+        function createMassiveCelebration() {
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.position = 'fixed';
+                    particle.style.left = Math.random() * window.innerWidth + 'px';
+                    particle.style.top = window.innerHeight + 'px';
+                    particle.style.background = `hsl(${Math.random() * 360}, 70%, 60%)`;
+                    particle.style.animation = `float ${Math.random() * 4 + 3}s linear`;
+                    particle.style.pointerEvents = 'none';
+                    
+                    document.body.appendChild(particle);
+                    setTimeout(() => particle.remove(), 8000);
+                }, i * 50);
+            }
+        }
+
+        function createBackgroundParticles() {
+            const particlesContainer = document.getElementById('particles');
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animation = `float ${Math.random() * 8 + 6}s infinite linear`;
+                particle.style.animationDelay = Math.random() * 8000 + 'ms';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Initialize the game
+        document.addEventListener('DOMContentLoaded', () => {
+            createBackgroundParticles();
+            setGameMode('quick'); // Initialize with quick mode
+            loadAchievements();
+            gameState.startTime = Date.now();
+        });
+    </script>
+</body>
+</html>
